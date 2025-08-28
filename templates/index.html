@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketSofia - Marketplace de Serviços Locais</title>
+    
+    <!-- CSS Bootstrap com Tema Escuro Replit -->
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fontes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-store me-2"></i>MarketSofia
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text">
+                    <i class="fas fa-map-marker-alt me-1"></i>Serviços Locais
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section class="bg-primary bg-gradient py-5">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold text-white mb-3">
+                        Encontre os Melhores Serviços Locais
+                    </h1>
+                    <p class="lead text-white-50 mb-4">
+                        Conecte-se com profissionais qualificados da sua região
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Busca e Filtro -->
+    <section class="py-4 bg-body-secondary">
+        <div class="container">
+            <div class="row g-3 align-items-center">
+                <!-- Barra de Busca -->
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" 
+                               class="form-control" 
+                               id="searchInput" 
+                               placeholder="Buscar serviços por nome...">
+                    </div>
+                </div>
+                
+                <!-- Filtro de Categoria -->
+                <div class="col-lg-4">
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">Todas as categorias</option>
+                    </select>
+                </div>
+                
+                <!-- Contador de Resultados -->
+                <div class="col-lg-2">
+                    <span class="text-muted" id="resultsCounter">
+                        <i class="fas fa-list me-1"></i>
+                        <span id="resultCount">0</span> serviços
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grade de Serviços -->
+    <main class="container py-5">
+        <div class="row g-4" id="servicesGrid">
+            <!-- Os serviços serão renderizados dinamicamente aqui -->
+        </div>
+        
+        <!-- Mensagem de Nenhum Resultado -->
+        <div class="row" id="noResults" style="display: none;">
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-search-minus display-1 text-muted mb-3"></i>
+                <h3 class="text-muted">Nenhum serviço encontrado</h3>
+                <p class="text-muted">Tente ajustar seus filtros ou termos de busca</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-center py-4 mt-5">
+        <div class="container">
+            <div class="text-muted">
+                <i class="fas fa-heart text-danger"></i>
+                MarketSofia - Conectando você aos melhores profissionais
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Personalizado -->
+    <script src="{{ url_for('static', filename='js/marketplace.js') }}"></script>
+</body>
+</html>

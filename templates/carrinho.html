@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - MarketSofia</title>
+    
+    <!-- CSS Bootstrap com Tema Escuro Replit -->
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fontes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-store me-2"></i>MarketSofia
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-arrow-left me-1"></i>Voltar ao Marketplace
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section class="bg-primary bg-gradient py-4">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="display-6 fw-bold text-white mb-2">
+                        <i class="fas fa-shopping-cart me-3"></i>Meu Carrinho
+                    </h1>
+                    <p class="lead text-white-50">
+                        Revise seus serviços selecionados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo do Carrinho -->
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Itens do Carrinho -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-transparent">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>Itens Selecionados
+                            <span class="badge bg-primary ms-2" id="cartCount">0</span>
+                        </h5>
+                    </div>
+                    <div class="card-body" id="cartItems">
+                        <!-- Mensagem quando carrinho está vazio -->
+                        <div class="text-center py-5" id="emptyCart">
+                            <i class="fas fa-shopping-cart display-1 text-muted mb-3"></i>
+                            <h4 class="text-muted">Seu carrinho está vazio</h4>
+                            <p class="text-muted">Adicione alguns serviços para começar</p>
+                            <a href="/" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Explorar Serviços
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- Resumo do Pedido -->
+                <div class="card shadow-sm border-0 sticky-top" style="top: 100px;">
+                    <div class="card-header bg-transparent">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calculator me-2"></i>Resumo do Pedido
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Taxa de serviço:</span>
+                            <span id="serviceFee">R$ 0,00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <strong>Total:</strong>
+                            <strong id="total" class="text-success">R$ 0,00</strong>
+                        </div>
+                        
+                        <button class="btn btn-success w-100 mb-3" id="checkoutBtn" disabled>
+                            <i class="fas fa-credit-card me-2"></i>Finalizar Pedido
+                        </button>
+                        
+                        <button class="btn btn-outline-secondary w-100" id="clearCartBtn">
+                            <i class="fas fa-trash me-2"></i>Limpar Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-center py-4 mt-5">
+        <div class="container">
+            <div class="text-muted">
+                <i class="fas fa-heart text-danger"></i>
+                MarketSofia - Conectando você aos melhores profissionais
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Personalizado -->
+    <script src="{{ url_for('static', filename='js/carrinho.js') }}"></script>
+</body>
+</html>
